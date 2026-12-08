@@ -1,0 +1,33 @@
+{
+  "audited_at_local": "2026-11-09T01:44:39+01:00",
+  "training_status": "complete",
+  "episodes": 15,
+  "training_device": "mps",
+  "training_checkpoint": "SM_SFC-Scheduler/checkpoints/colab_continuation_stg_ddqn.pt",
+  "training_checkpoint_sha256": "5fa412ed265b1440fd993a1af5d904f8bf689ff8ba6efe92bbfc3fa114867a7b",
+  "completion_marker_sha256": "5fa412ed265b1440fd993a1af5d904f8bf689ff8ba6efe92bbfc3fa114867a7b",
+  "config_digest_mps": "8fa33853085c5f06",
+  "config_matches_completion_marker": true,
+  "source_hashes_match": true,
+  "evaluation_trace_count_expected": 50,
+  "evaluation_trace_missing_count": 0,
+  "evaluation_seed_list": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010
+  ],
+  "mobility_speeds_m_s": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ]
+}

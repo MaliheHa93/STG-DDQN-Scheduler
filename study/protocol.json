@@ -1,0 +1,2152 @@
+{
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010,
+    1111,
+    1212,
+    1313,
+    1414,
+    1515,
+    1616,
+    1717,
+    1818,
+    1919,
+    2020
+  ],
+  "algorithms": [
+    "stg_ddqn",
+    "im",
+    "dlapm"
+  ],
+  "replica_mapping": {
+    "101": 731,
+    "202": 732,
+    "303": 733,
+    "404": 731,
+    "505": 732,
+    "606": 733,
+    "707": 731,
+    "808": 732,
+    "909": 733,
+    "1010": 731,
+    "1111": 732,
+    "1212": 733,
+    "1313": 731,
+    "1414": 732,
+    "1515": 733,
+    "1616": 731,
+    "1717": 732,
+    "1818": 733,
+    "1919": 731,
+    "2020": 732
+  },
+  "replica_seed_counts": {
+    "731": 7,
+    "732": 7,
+    "733": 6
+  },
+  "replication_scope": "Twenty independent environment/SUMO realizations conditional on three fixed warm-start model replicas; not twenty independent training replications.",
+  "training_trace_seeds": [
+    10001,
+    20001,
+    30001
+  ],
+  "training_scope": "Three warm-start fine-tuning replicas; original training was 24 nodes, .4/s, cap30. Each was fine-tuned on 3x600 s training-only episodes. No cache, payload, forecast model or hierarchy change.",
+  "conditions": [
+    {
+      "nodes": 24,
+      "rate": 0.1,
+      "speed": 30
+    },
+    {
+      "nodes": 24,
+      "rate": 0.2,
+      "speed": 30
+    },
+    {
+      "nodes": 24,
+      "rate": 0.4,
+      "speed": 30
+    },
+    {
+      "nodes": 24,
+      "rate": 0.6,
+      "speed": 30
+    },
+    {
+      "nodes": 24,
+      "rate": 0.8,
+      "speed": 30
+    },
+    {
+      "nodes": 24,
+      "rate": 1.0,
+      "speed": 30
+    },
+    {
+      "nodes": 24,
+      "rate": 0.4,
+      "speed": 10
+    },
+    {
+      "nodes": 24,
+      "rate": 0.4,
+      "speed": 20
+    },
+    {
+      "nodes": 24,
+      "rate": 0.4,
+      "speed": 40
+    },
+    {
+      "nodes": 24,
+      "rate": 0.4,
+      "speed": 50
+    },
+    {
+      "nodes": 12,
+      "rate": 0.4,
+      "speed": 30
+    },
+    {
+      "nodes": 48,
+      "rate": 0.4,
+      "speed": 30
+    }
+  ],
+  "warmup_s": 600,
+  "measurement_s": 3600,
+  "expected_final_runs": 720,
+  "expected_quality_runs": 540,
+  "expected_runtime_runs": 180,
+  "package_versions": {
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2"
+  },
+  "source_protocol_sha256": "d24f1b17745646f08e0bd7a4fc86749bc79fdf07f71cf8f3859173f782286ef3",
+  "schema_version": 1,
+  "traces": {
+    "speed_10/seed_101": {
+      "csv_sha256": "9ce8a9730b074c49f7322d655440a0e7ea2f287b4bef5aaab757e802a7c1ab08",
+      "bytes": 73488675,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 101,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_202": {
+      "csv_sha256": "f8d092754f947b4e63a8d33cb5de5ee7626795c65549603aa1a0aabe145ae3dd",
+      "bytes": 73402993,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 202,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_303": {
+      "csv_sha256": "76ccd4e7a9731e0d24b4b8f21c461607472890d9d3a2be3bbf8a6d4c60464c13",
+      "bytes": 73348687,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 303,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_404": {
+      "csv_sha256": "1f4053a1223e4ccbad5809fb49af281e3877deff37a5a67b40a2e40c8f2aa192",
+      "bytes": 73412420,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 404,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_505": {
+      "csv_sha256": "9dd2a5292f898ebd4b5fc0c962580727a129c6c5c2f9a40be041a22f0add0445",
+      "bytes": 73322071,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 505,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_606": {
+      "csv_sha256": "3e4f03223a85271b28673f7efb292eb066c536e40dfe8e755eec4e3cd253dcce",
+      "bytes": 73402611,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 606,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_707": {
+      "csv_sha256": "9eb4f4bf0f4ab7877cdc09bf1985c4c55401e97fa1526b4e95195b735df8bcdc",
+      "bytes": 73408041,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 707,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_808": {
+      "csv_sha256": "b7c331d1305821da10e03eded6f6688a80fabdf98c083b8d8f279c080a0e1922",
+      "bytes": 73353547,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 808,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_909": {
+      "csv_sha256": "c3c804ac7bd18d4fb1c2138a38286706e8cd86b59713841a10f3b76a6b1dd2fd",
+      "bytes": 73280220,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 909,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1010": {
+      "csv_sha256": "be811834b95929b00c2e6a8acdbf1d1371cbbb28f1edf17c20e3db286944cbc7",
+      "bytes": 73346112,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1010,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1111": {
+      "csv_sha256": "34420e1719a61f95b242684bd6c6f48179e3a3ac8e6e96e4e1c33e00738da26a",
+      "bytes": 73271607,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1111,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1212": {
+      "csv_sha256": "7e8fc3849f2fdc72ef460dc44e384e6bd44fd58ec3d7f9beb653492f29c9beb4",
+      "bytes": 73517168,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1212,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1313": {
+      "csv_sha256": "9f6b3bdb6fe51f8cf2f991936b2789640d5b54f9643ca96fdff6d8ae0ef14940",
+      "bytes": 73303593,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1313,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1414": {
+      "csv_sha256": "988f26dbb35a96d733425438a94a3ffeae96475067661be76941b1f3be697f3e",
+      "bytes": 73389420,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1414,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1515": {
+      "csv_sha256": "a2f1c7d17b3bbdc43b7f3bd0c637bd233683d37fef1d597f28185f0b35211c08",
+      "bytes": 73426674,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1515,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1616": {
+      "csv_sha256": "d81ec7871a10b4b3926f0a2797c051a6b56393b16eaaa23db7462fc9c416a10f",
+      "bytes": 73460751,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1616,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1717": {
+      "csv_sha256": "af6a5738e1a3da41f16d17a171a93641bddc38e7eb5b0585412a546461880822",
+      "bytes": 73304873,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1717,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1818": {
+      "csv_sha256": "6c4a41255f6486e4469397e89519bef1d2edbc294d494b9564c3c5905060c175",
+      "bytes": 73395015,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1818,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_1919": {
+      "csv_sha256": "59651f6bc47875f9bee315eca820026d49b24086908a95449612c502d0830b62",
+      "bytes": 73429683,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 1919,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_10/seed_2020": {
+      "csv_sha256": "372794cbd9bc2abd233d1377d317f062d86173a994030d29bac64f148b2c5ef5",
+      "bytes": 73337269,
+      "recipe": {
+        "speed_m_s": 10.0,
+        "seed": 2020,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_101": {
+      "csv_sha256": "ed48349cf353da17e5c44e49568e3d881dd4b439bfe7064d0c2fdb587f0866b9",
+      "bytes": 74086715,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 101,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_202": {
+      "csv_sha256": "2bef7e2f07a82a9341ab668ad42307a0e79f16a463d2dff3f08635e27b980ffe",
+      "bytes": 74104096,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 202,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_303": {
+      "csv_sha256": "5cbca8da10f6011dc153d09397182d09d685270eeefcfb5256e7be683cd2a44f",
+      "bytes": 74001041,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 303,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_404": {
+      "csv_sha256": "1b779f0e0e2834c5509ae806763c8f3f83eb0fa604f9b10856df0453ad8b1943",
+      "bytes": 74054518,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 404,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_505": {
+      "csv_sha256": "43a9fc6964bc5555e2b48dcbae5a5acc353afe8625d86fca73d7abe322d80677",
+      "bytes": 73931475,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 505,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_606": {
+      "csv_sha256": "e69655e2b6e768ecb0fb8568583aabe139e1fd030624065124dff3204101995f",
+      "bytes": 74076697,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 606,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_707": {
+      "csv_sha256": "320fd5efaadb9fe1c7dbc043feb9664bee6a791bd96ed67ae2ea68530c417522",
+      "bytes": 74062566,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 707,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_808": {
+      "csv_sha256": "abebb24798ec1a4bacf390f91272ff2e2cb134d5467417c2379e3af99806b1af",
+      "bytes": 74021554,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 808,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_909": {
+      "csv_sha256": "aff657922b10a24d59e415b03104311ef1cf214d55bd1cd94b8d6840070e3590",
+      "bytes": 73881566,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 909,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1010": {
+      "csv_sha256": "55dd7159d3106d0f11f41f688dee5512c463e876e99c3b4c54b7e3974524d0e2",
+      "bytes": 73926597,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1010,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1111": {
+      "csv_sha256": "3c93abe61f0f829673b02db6009f70bdfe10f6916a5908d44fc4f29a2da14607",
+      "bytes": 73908159,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1111,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1212": {
+      "csv_sha256": "9e4dfb852e312c4ad918025ab65d3ee8b855558c82e032bd7c7ebdabfe396dcf",
+      "bytes": 74151427,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1212,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1313": {
+      "csv_sha256": "2cf9e5ed911bfd012d6ed38f1a59bc81b7b5bb3cd7922a3f0b9864726651f15c",
+      "bytes": 74062716,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1313,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1414": {
+      "csv_sha256": "1b79411ac801223c39e934673fb0006a4a5aa6b9089a3c475aa620838cd1e085",
+      "bytes": 74062444,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1414,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1515": {
+      "csv_sha256": "367c154f7223c5bb5a87e87bc8c614fd3ef65262f58489deee32e35e721b88cc",
+      "bytes": 74131384,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1515,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1616": {
+      "csv_sha256": "68682d941caabfd8a62f82185eebb7344c8e600b193f4ddeb9ab65d13d02c499",
+      "bytes": 74098612,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1616,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1717": {
+      "csv_sha256": "4e947dcb07907b0ba08528e72ab5b10110bdde4477adb86d444bfc4f2b84ec34",
+      "bytes": 73993648,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1717,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1818": {
+      "csv_sha256": "b84a753746e3d81a4eea2883c24fa1469ab5adf3b15518e68c8e89886447ee20",
+      "bytes": 73999875,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1818,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_1919": {
+      "csv_sha256": "49307132e019fc088c027b682ccceae4973609008e9196eb38b2b07a1a9ee2b5",
+      "bytes": 73994401,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 1919,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_20/seed_2020": {
+      "csv_sha256": "f6cf6d99185f86be1f74b7efbc016ca1464d99475c4b9a4c2fcb000a8acd56be",
+      "bytes": 73997490,
+      "recipe": {
+        "speed_m_s": 20.0,
+        "seed": 2020,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_101": {
+      "csv_sha256": "798b9d4dffc8f259498a386d0f190f6fac41f945b452d6eccd16b4107dbe89be",
+      "bytes": 71272309,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 101,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_202": {
+      "csv_sha256": "0788b7e6509a833348409a272765d6602a1eaa233d3e3a6b48e49bfda5b99d1c",
+      "bytes": 72103919,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 202,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_303": {
+      "csv_sha256": "177760fd7bb561881ea56fb018dc5bd978fce57b93d5e47aa11eb51e4e4dc7d4",
+      "bytes": 72089453,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 303,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_404": {
+      "csv_sha256": "1a6d282f9d3c852de6bffab36e4458d6357a2f5e0ffca3ee75502c461ea87f90",
+      "bytes": 71820426,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 404,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_505": {
+      "csv_sha256": "873c543ad18e77c102f28eedf3e51d1f355f3c4fdf48e2a5617e8a261da9c404",
+      "bytes": 71545004,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 505,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_606": {
+      "csv_sha256": "8b088dcb55ac409851bd73bf7410c6110e53ca75b54d34cd5283addc56ac6d22",
+      "bytes": 71759586,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 606,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_707": {
+      "csv_sha256": "20aa0848c0b227f21bed75ce84e85ccda56be2f0a0ef00c6144b11dd8059d196",
+      "bytes": 71209091,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 707,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_808": {
+      "csv_sha256": "dd4343c636a864d5d4b685a420073c218b8a74f0e99b794c657d8daf420d3f99",
+      "bytes": 71445697,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 808,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_909": {
+      "csv_sha256": "d3252f1d5c739115b8c7bad83791695a9ab2f46a8e7c0a070e8e28c58795fd2d",
+      "bytes": 71631307,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 909,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1010": {
+      "csv_sha256": "6782f5f1ecac345ff4f9885fc0bffe1dfeb2f4d564320fe9b577d81254b298f4",
+      "bytes": 72046172,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1010,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1111": {
+      "csv_sha256": "afa239cdbb698b0a7506bb3941c49c1cdd42b061a4436950a0981b4491a45fe4",
+      "bytes": 71546418,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1111,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1212": {
+      "csv_sha256": "fa7f2ea27c4a80417759f82f25b914188c409b865249777096a063dd577c4a64",
+      "bytes": 71922687,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1212,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1313": {
+      "csv_sha256": "858d74a4ad62e12298b24f7360dc08c8e68089c272cb2b8479884b811000a01f",
+      "bytes": 71460960,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1313,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1414": {
+      "csv_sha256": "32dd82877d9fc273e628a40ac233672ea739ea9de7d9839a71444d0fcc575423",
+      "bytes": 72402553,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1414,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1515": {
+      "csv_sha256": "da9dcb61a21f5527756307bbc3460b76d249a3c7960a4a18dc2abd52ef37c394",
+      "bytes": 71021556,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1515,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1616": {
+      "csv_sha256": "a42e942b59c93e017180b04749fa390b2ee774861ffd896c38036ffca945b379",
+      "bytes": 71069488,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1616,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1717": {
+      "csv_sha256": "96236e678451b7a93d8001cbc73821825d7afd65789f0fe21fd8ed27266bbac7",
+      "bytes": 72005973,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1717,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1818": {
+      "csv_sha256": "2b8222abbd2d46276f2a83deb39d9f4af2f8649c8affee86bef1d0bb63232efe",
+      "bytes": 71437180,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1818,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_1919": {
+      "csv_sha256": "8d87248ac257271bae67cc0a1c1dd5941429bea3b9c4f6fe39e79fbbfa98aba4",
+      "bytes": 71469210,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 1919,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_30/seed_2020": {
+      "csv_sha256": "b6ec07eb300e3b368617a8088705d05ef6cf650a0e9c37be4030ebb664143af5",
+      "bytes": 71227692,
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 2020,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_101": {
+      "csv_sha256": "71834e00256970112df07491dbb3720b264c79388a065e59208e45bc47b20132",
+      "bytes": 70849006,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 101,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_202": {
+      "csv_sha256": "75c024c1a95c000dacc2c049c7461c62efe729faf437c31ee72d43bb40422986",
+      "bytes": 71427314,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 202,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_303": {
+      "csv_sha256": "e60621b745175d2c39969d835f141257dd4ddab6c9f2b6554a2f5a9026f2ee9b",
+      "bytes": 71179123,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 303,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_404": {
+      "csv_sha256": "2ad5585417806a08b3dae0310ce446ecd0411d5f981df23b6844a9376372f761",
+      "bytes": 71811194,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 404,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_505": {
+      "csv_sha256": "a9949236adb25db3bc9e9a42994014e604e710da5c0d385d579728e2f0490078",
+      "bytes": 71436419,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 505,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_606": {
+      "csv_sha256": "a45fd7cb6faadbf86164d6481f6ed45af84171d9428718bd4fc46f08a561b1de",
+      "bytes": 71892816,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 606,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_707": {
+      "csv_sha256": "62afa5a992c05021ff6fdfdbfd92440932d699f2a2d75d9dedab28ec9f069cfd",
+      "bytes": 71883629,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 707,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_808": {
+      "csv_sha256": "fc263a35e3eb23bc84cf63a529e5b5f751617de5a7e7eded92a7c12ead015135",
+      "bytes": 72290372,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 808,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_909": {
+      "csv_sha256": "f30090da6789fdf390f18bfd0408a9f5b4de3def5a6a18a113217da3ef3068d4",
+      "bytes": 72306058,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 909,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1010": {
+      "csv_sha256": "b6e9632dbe84868bc0a385a4f6b9748ab2e4e082cd06f8063fce3e1d87de38f8",
+      "bytes": 71142132,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1010,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1111": {
+      "csv_sha256": "a178ad6d587bf31692861ef59325c8e5868510cdbb0eb943543b3b875c50e2bd",
+      "bytes": 71136261,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1111,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1212": {
+      "csv_sha256": "06d99659be5301e88ab5f79e82409347ece8b4093659e8c7a2830a4eaf069e7b",
+      "bytes": 71637512,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1212,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1313": {
+      "csv_sha256": "3dfe3fb9d6c6ae08bb66e8b433c2fd4465e874abba8c536bb68041a4363af5e7",
+      "bytes": 71940373,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1313,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1414": {
+      "csv_sha256": "2da6e3c23ace73121e483e897ac677b1e74f0fbe6631f7a00c18182d66beef30",
+      "bytes": 71720058,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1414,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1515": {
+      "csv_sha256": "443ab77daec9f52dd261780129ee5c164f695961403d12983eedfc5fde4fb6cd",
+      "bytes": 71001242,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1515,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1616": {
+      "csv_sha256": "45f3c7d72ad675311317bbc863befc47846866cbab861deb9f1b9acc1eeb05e8",
+      "bytes": 70862829,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1616,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1717": {
+      "csv_sha256": "1575510019534701cd61a25b1c6d47e8e678859ea65fbfa76716d2a3ad96ec01",
+      "bytes": 71432213,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1717,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1818": {
+      "csv_sha256": "51de9908c303815d24f4a3682e45f26c6bbfd199b5b463b3071cce92281c3936",
+      "bytes": 70291703,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1818,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_1919": {
+      "csv_sha256": "0c99781affdb4fad5fc87d2080ca423b6ad4087dd93da8c32103f96d253926ff",
+      "bytes": 70790757,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 1919,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_40/seed_2020": {
+      "csv_sha256": "126d1c9beb6bf825583cf24996f144f08c3103e34ecdb7b83196a322b734bbde",
+      "bytes": 71648438,
+      "recipe": {
+        "speed_m_s": 40.0,
+        "seed": 2020,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_101": {
+      "csv_sha256": "d76b0176cf40fb5b5ebb2c6d463b940fcdb02bf00383c87eef217c8497671f55",
+      "bytes": 70141656,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 101,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_202": {
+      "csv_sha256": "5bdb5321292e55083022183e5688e65d97ae238f3eb5b23b43ed2863320dbe51",
+      "bytes": 72072441,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 202,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_303": {
+      "csv_sha256": "fd0cfefb5ee972f882f86ba0e559934c77cd9d5af5398396d86de03acc693462",
+      "bytes": 71642507,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 303,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_404": {
+      "csv_sha256": "5e5493adcb539e260637d0567dc2e8a7bb42595414ddf7c66609f4f9c776d4c7",
+      "bytes": 71280237,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 404,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_505": {
+      "csv_sha256": "34d65b25a0c0d93b0a18da8ac570d60c8ea88727901e07468c5fb7a377f4478e",
+      "bytes": 70653975,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 505,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_606": {
+      "csv_sha256": "60fc6ce7a377c666f3aa53f9e8b0e217c8acdb0adc98a76e806974762098cff9",
+      "bytes": 71629985,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 606,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_707": {
+      "csv_sha256": "f1968d2248f67cbf1666e5b83828073bfea9c7ce70e348359828541083f6b5b6",
+      "bytes": 71547895,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 707,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_808": {
+      "csv_sha256": "5a53c9373b1ea7625cf01b8564575431ab09667464e57fa06bc593ecc83394d6",
+      "bytes": 71703097,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 808,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_909": {
+      "csv_sha256": "1f5c00b63def0fd9ca13c60ed4345c33eb5895fe0910bff3e7f0115c163d736b",
+      "bytes": 71698785,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 909,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1010": {
+      "csv_sha256": "86b894a2717269e6649ea1b08322d2f3b6f233b2fb63617abef34fc5f2299474",
+      "bytes": 71053402,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1010,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1111": {
+      "csv_sha256": "d20c4648af7a606b3270da528a8fa7e7d7af143d61dea97374467c96a650d36e",
+      "bytes": 71448803,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1111,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1212": {
+      "csv_sha256": "1196522dfdde9b56441ce6e698e059f2b95cb0ee6c130ddcbd6e227485e83b4e",
+      "bytes": 71406623,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1212,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1313": {
+      "csv_sha256": "9540e3cc2b190412ea266519c710108679ba41d55842c4ae1d6c6d5260d7b4c8",
+      "bytes": 72066340,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1313,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1414": {
+      "csv_sha256": "cd7ab63eacfe526160a123f57bb9d05e219923b71c2379eeb3013326aba5d8d0",
+      "bytes": 71718808,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1414,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1515": {
+      "csv_sha256": "e4e8e54e358193ec8285a4d461daaa042102bec77bd8860af83ddd628f2fda88",
+      "bytes": 71290136,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1515,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1616": {
+      "csv_sha256": "2d83af36afc0b0aea864f4259f8ba631cbe19df0f417f2b23f3900eac13fed8b",
+      "bytes": 71226783,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1616,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1717": {
+      "csv_sha256": "095c807adf36fc3226daee0f9b87ac0e0f36f1ee66b135f39117fbeec9d23fc0",
+      "bytes": 71833057,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1717,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1818": {
+      "csv_sha256": "fe803e1a56e0402b0d216b61b2bc561afbd6690ec52a680dd8e8a3cd4002ad94",
+      "bytes": 71375724,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1818,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_1919": {
+      "csv_sha256": "c78190bbc6271647a0713fdf7803a24370c3612528e0f9f47fc04e07c092d1a4",
+      "bytes": 71404081,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 1919,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    },
+    "speed_50/seed_2020": {
+      "csv_sha256": "72aea0b8f249e835882420fc7f6797d4bd23fbecf0ca1c9922acbc07587acecd",
+      "bytes": 71616499,
+      "recipe": {
+        "speed_m_s": 50.0,
+        "seed": 2020,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      }
+    }
+  },
+  "checkpoints": {
+    "731": {
+      "path": "study/checkpoints/adaptive_replica_731.pt",
+      "sha256": "ec6218deabc8121b4b9bf923461f44f9197204efada93e41d0aa9a94768adac6"
+    },
+    "732": {
+      "path": "study/checkpoints/adaptive_replica_732.pt",
+      "sha256": "87d84d1518db868e15239c442dc232ee67633377e8a86e2a82a1715b70a3a645"
+    },
+    "733": {
+      "path": "study/checkpoints/adaptive_replica_733.pt",
+      "sha256": "9c97b35317c141d99d9388de32e7aa9abe8724a0539a80febedbeae59bb1542c"
+    }
+  },
+  "frozen_files_sha256": {
+    "simulator/stg_ddqn/__init__.py": "5a1cec452d4d86d5add4f227b10bc39753a8fc01efeb1c6265b61a3ed9fab0b7",
+    "simulator/stg_ddqn/bounded_forecast.py": "0be57ec7c6b083ab5da49cb47669ad716551b3f26f3f1bb58da90e02ba775e61",
+    "simulator/stg_ddqn/candidates.py": "958ea5e0c15593d9e2b49cc3dbd8a7ed70bf5a3156bed4c6ba957fe6add4e4c8",
+    "simulator/stg_ddqn/config.py": "58b66ff97315329c9eda64fdcc150234b3d87cd293de09c0bce60cbe6878b288",
+    "simulator/stg_ddqn/enhancement_controls.py": "a1703839cb9ce147806d0672970a82aa36a04b07aa22d5b42c4d9339918832ce",
+    "simulator/stg_ddqn/environment.py": "7fe67f4ddb86cff990b7bc5aed7a1df3ae444cb36d93ac8600ad660a6b674883",
+    "simulator/stg_ddqn/evaluate.py": "fac3db01e3d9b52cc9193c39d59e05ee39d6a6d517deba30242f70488966bfc6",
+    "simulator/stg_ddqn/experimental_fast_tier.py": "d8a48cd98190ce6d4bbb4e2694fde3558092230a500413fcc4565aee9f636d53",
+    "simulator/stg_ddqn/experimental_guard.py": "e6c3565a45f2b0429b59294aaa9e0a9658325a34c996ad3af9d6c48743e2d387",
+    "simulator/stg_ddqn/experimental_guard_cached.py": "f64d6e507b8fb0e0fddcfdc03398b3caab72aa52c18be5c9f99e3f3cbc14e2c1",
+    "simulator/stg_ddqn/experiments.py": "f40d14804371d0f073689f84bae25bca1d9319baaee66cace398f43aa6920c47",
+    "simulator/stg_ddqn/full_audit.py": "ee26d0d3d011f1ea377fe5d2dd13e615ee7934b75dc8d6f6d3d12677e3e70c4e",
+    "simulator/stg_ddqn/full_study.py": "c8a8b14026d4f664d55037ecf5f29256658738bb42c80839b5afed9f12e08a7d",
+    "simulator/stg_ddqn/merge_results.py": "3853a443ce3d1565f558a49723971a5b62a448e351015df0e39ca5cbc742f2fb",
+    "simulator/stg_ddqn/mobility.py": "1beba7f31ebde27db52cdc01f1647cb5860266246c93f8b3092262aee9359072",
+    "simulator/stg_ddqn/neural.py": "ec237b80abf1fb725d0b6b013e7d38a6334c23778243534fab5b29415f431fdd",
+    "simulator/stg_ddqn/plot_results.py": "5fe72aba9bd6fd56d683e2a459813c58052d69bd09bfe77e0c1c09fc90ddad91",
+    "simulator/stg_ddqn/plot_revision_diagnostics.py": "3e30268e0b8c79bee049e96d607bbc31816388cd8227f96877f4010c65a3274c",
+    "simulator/stg_ddqn/policies.py": "50b6fc03dad96a61d23b602ea83be162fb42db992cf1bc08f6cb271bf0d5dc4f",
+    "simulator/stg_ddqn/request_store.py": "23748a6bfa70bb5b644a0214af415ebf9ce72de90de6aa70379bd532e9e400a4",
+    "simulator/stg_ddqn/requests.py": "bd67ba50f4808bebec01e3489cf55965a28e10835c2cc985ad542a122f289a02",
+    "simulator/stg_ddqn/reviewer_controls.py": "d4153d2605e39a4ade048df40730394b20211c8e03c3d29a681b97f8358c95db",
+    "simulator/stg_ddqn/revision_study.py": "e7a929fb9ceccfb675d0c519edd0204eeed59e566d2de26a8da98c8c757d79e9",
+    "simulator/stg_ddqn/reward.py": "565619bb87a7a2a9582347f5ca571b74512060ee063dae194030e1fada4fe0d8",
+    "simulator/stg_ddqn/runner.py": "78b7a242b103de35d57c0ca52cad0fb9c8cbf57a1a190d6bd3f6dbbf357523ec",
+    "simulator/stg_ddqn/selftest.py": "fa387457b2c469e4f9726ce97a71221d3c2fcb887ee98b5a6f29e7bc3b05a2d0",
+    "simulator/stg_ddqn/state.py": "f0954d42f05c942e4715468dfed14029b0862639cf852999280f9e223c6ed0ae",
+    "simulator/stg_ddqn/stats.py": "678a9a9062450b46232997905c5c2026f426b48ad501404da042e2ba9dde8dec",
+    "simulator/stg_ddqn/sumo_scenario.py": "94de30d90cffdfd6a2e99b4c7c162035f0afe455d8c567c75ba6d7a392452a3a",
+    "simulator/stg_ddqn/topology.py": "a33151498977e837b0a3dd6c0567194ce7ffbad2745d7cc3dea2dc3a68a6730f",
+    "simulator/stg_ddqn/train.py": "bd21af45d7dbfeef43bbc7ff9c312c0372a099a558cfee9880c56e0e16c8b6db",
+    "simulator/stg_ddqn/types.py": "5cd67c1d4358396eb6d54ea662a77f347ae7be078ae14a0c5b2d22080e76c22e",
+    "simulator/stg_ddqn/validate_results.py": "d4157dd38e7f50fad1e03d0d6522d5cbee98eb7a8c1e300d2ce6b90450b914af",
+    "study/base_config.json": "a96fd850906db5e2a644698c62fe4100cc5584b77baa628e43a1bcd3e5919b1d"
+  },
+  "training_traces": {
+    "speed_30/seed_10001": {
+      "csv_sha256": "e44bbac6df1d5caccb6054a120b93e61f0e62ca7e27b3c5f9eec207eedcfe1bf",
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 10001,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      },
+      "bytes": 71467729
+    },
+    "speed_30/seed_20001": {
+      "csv_sha256": "1aaceb9479d2f80c6593901ab001b674971a7086f3e5010a91a0f141a236f732",
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 20001,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      },
+      "bytes": 71372626
+    },
+    "speed_30/seed_30001": {
+      "csv_sha256": "e218fb311507f4b9149bc094cd6a06eaad95c6760658609dc2aade372dd1034c",
+      "recipe": {
+        "speed_m_s": 30.0,
+        "seed": 30001,
+        "duration_s": 4200.0,
+        "epoch_s": 1.0,
+        "preroll_s": 120.0,
+        "area_m": [
+          2400,
+          1600
+        ],
+        "vehicle_cap": 300,
+        "departure_period_s": 0.3,
+        "generator": "grid5x5_randomTrips_intermediate2_v1",
+        "sumo_version": "Eclipse SUMO sumo 1.28.0"
+      },
+      "bytes": 71992181
+    }
+  }
+}

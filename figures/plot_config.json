@@ -1,0 +1,210 @@
+{
+  "styles": [
+    [
+      "stg_ddqn",
+      "Spatio-Temporal Graph DDQN",
+      "#0072B2",
+      "o"
+    ],
+    [
+      "im",
+      "Iterative VNF Migration",
+      "#D55E00",
+      "s"
+    ],
+    [
+      "dlapm",
+      "Dynamic Latency-Aware Partial Migration",
+      "#56B4E9",
+      "^"
+    ]
+  ],
+  "plot_definitions": [
+    [
+      "Fig01_acceptance_revised",
+      "traffic",
+      "acceptance_ratio_pct",
+      "Request acceptance (%)",
+      [
+        50,
+        100
+      ]
+    ],
+    [
+      "Fig02_03_CRU_revised",
+      "traffic",
+      "CRU_pct",
+      "Composite Resource Utilization (%)",
+      [
+        0,
+        null
+      ]
+    ],
+    [
+      "Fig08_route_updates_revised",
+      "mobility",
+      "route_updates_per_admitted",
+      "Route updates per admitted SFC",
+      [
+        0,
+        null
+      ]
+    ],
+    [
+      "Fig12_continuity_traffic_revised",
+      "traffic",
+      "continuity_satisfaction_ratio_pct",
+      "Continuity satisfaction (%)",
+      [
+        85,
+        100
+      ]
+    ],
+    [
+      "Fig13_migration_traffic_revised",
+      "traffic",
+      "migration_mb_per_admitted_sfc",
+      "Migration volume per admitted SFC (MB)",
+      [
+        0,
+        null
+      ]
+    ],
+    [
+      "Fig15_P95_delay_revised",
+      "traffic",
+      "p95_e2e_delay_ms",
+      "P95 one-way service delay (ms)",
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      "Fig16_continuity_mobility_revised",
+      "mobility",
+      "continuity_satisfaction_ratio_pct",
+      "Continuity satisfaction (%)",
+      [
+        85,
+        100
+      ]
+    ],
+    [
+      "Fig17_migration_mobility_revised",
+      "mobility",
+      "migration_mb_per_admitted_sfc",
+      "Migration volume per admitted SFC (MB)",
+      [
+        0,
+        null
+      ]
+    ],
+    [
+      "Fig22_runtime_revised",
+      "runtime",
+      "p95_decision_runtime_ms",
+      "P95 total decision runtime (ms)",
+      [
+        0,
+        null
+      ]
+    ],
+    [
+      "Successful_resolved_traffic_revised",
+      "traffic",
+      "resolved_satisfied_generated_pct",
+      "Resolved satisfied / generated (%)",
+      [
+        0,
+        100
+      ]
+    ],
+    [
+      "AMRC_component_completed_revised",
+      "mobility",
+      "completed_per_admitted",
+      "Completed migrations per admitted SFC",
+      [
+        0,
+        null
+      ]
+    ],
+    [
+      "AMRC_component_canceled_revised",
+      "mobility",
+      "canceled_per_admitted",
+      "Canceled migrations per admitted SFC",
+      [
+        0,
+        null
+      ]
+    ],
+    [
+      "AMRC_component_canceled_MB_revised",
+      "mobility",
+      "canceled_MB_per_admitted",
+      "Canceled transfer per admitted SFC (MB)",
+      [
+        0,
+        null
+      ]
+    ]
+  ],
+  "reference_y_limits": {
+    "AMRC_component_canceled_MB_revised": [
+      0.0,
+      15.0
+    ],
+    "AMRC_component_canceled_revised": [
+      0.0,
+      0.07
+    ],
+    "AMRC_component_completed_revised": [
+      0.0,
+      0.15
+    ],
+    "Fig12_continuity_traffic_revised": [
+      90.0,
+      98.0
+    ],
+    "Fig13_migration_traffic_revised": [
+      0.0,
+      120.0
+    ],
+    "Fig16_continuity_mobility_revised": [
+      90.0,
+      96.0
+    ],
+    "Fig17_migration_mobility_revised": [
+      0.0,
+      50.0
+    ],
+    "Fig01_acceptance_revised": [
+      50.0,
+      100.0
+    ],
+    "Fig02_03_CRU_revised": [
+      3.781926827894722,
+      60.49819767591439
+    ],
+    "Fig08_route_updates_revised": [
+      1.0,
+      1.6804305232120553
+    ],
+    "Fig15_P95_delay_revised": [
+      77.29181612492363,
+      110.0
+    ],
+    "Successful_resolved_traffic_revised": [
+      50.0,
+      100.0
+    ],
+    "Fig22_runtime_revised": [
+      0.404390148267214,
+      100.0
+    ]
+  },
+  "plotter_source_sha256": "edb915edc105f063a4d0d7beadbd935bb91d8bb5ad69f2c528a867fdcd7fb1bd",
+  "source_note": "Portable extraction of plotting functions from the December 2 unshaded paper plotter. No simulator code is executed."
+}

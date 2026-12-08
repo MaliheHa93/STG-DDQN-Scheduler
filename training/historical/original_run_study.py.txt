@@ -1,0 +1,37 @@
+from pathlib import Path
+import subprocess,sys,os,json,hashlib,concurrent.futures,time
+out=Path(__file__).resolve().parent;root=out.parents[1];python=root/'SM_SFC-Scheduler/.venv/bin/python'
+env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',MPLCONFIGDIR='/private/tmp/stg-enhancement-mpl')
+started=time.monotonic()
+protocol={'status':'preregistered_before_main_runs','training':'warm-start end-to-end fine-tuning, not independent training from scratch','training_replicas':[731,732,733],'training_trace_seeds':[10001,20001,30001],'training_rates':[.4,.8,1.],'training_seconds_per_episode':600,'batch_size':16,'replay_capacity':4096,'gradient_schedule':'one minibatch update per eight delivered transitions after 64 replay items','epsilon_start':.1,'training_device':'cpu','training_only_sumo_pool':'paper','test_sumo_pool':'colab_continuation','test_seeds':[404,505,606],'test_rates':[.8,1.],'test_horizon_s':4200,'warmup_s':600,'measurement_s':3600,'variants':['fixed','adaptive','trained','im','dlapm'],'adaptive_formula':'0.95 - 0.15 * max(mean_cpu_utilization, mean_bandwidth_utilization), clipped inputs to [0,1]','reward_shaping':'original reward minus latency-weighted positive delay-ratio excess above retention threshold; route-only penalty mean-hop/SLO; nonretention residence deficit penalty. Terminal failures remain -1. Guard eligibility still uses original reward.','primary_metric':'resolved satisfied / generated','secondary_metrics':['acceptance','conditional continuity','migration MB/admitted','cancellations','P95 service delay','P95 controller runtime'],'selection':'no configuration or checkpoint selection using test results; use final episode in each replica','source_sha256':{str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (out/'simulator/stg_ddqn').glob('*.py')}}
+(out/'protocol.json').write_text(json.dumps(protocol,indent=2))
+completed=[]
+def run(args,name):
+ with (out/f'{name}.log').open('w') as log:
+  p=subprocess.run([str(python),str(out/'run_case.py'),*args],stdout=log,stderr=subprocess.STDOUT,env=env,cwd=root,timeout=1800)
+ if p.returncode:raise RuntimeError(f'{name} failed; see its log')
+ return name
+
+def mark(stage,name):
+ completed.append(name);(out/'progress.json').write_text(json.dumps({'stage':stage,'completed':completed,'wall_s':time.monotonic()-started},indent=2));print(stage,name,flush=True)
+# Fixed integrated masking is checked against the existing controller before retraining.
+for variant in ['fixed','integrated_fixed']:
+ mark('verification',run(['--mode','evaluate','--variant',variant,'--seed','101','--rate','.8'],'verify_'+variant))
+a=json.loads((out/'results/fixed_r0.8_s101_t4200.json').read_text());b=json.loads((out/'results/integrated_fixed_r0.8_s101_t4200.json').read_text())
+fields=['generated_requests','admitted_requests','continuity_satisfied_requests','migration_count','route_update_count','canceled_migration_count','migration_mb_per_admitted_sfc','p95_e2e_delay_ms']
+diff={k:abs(a[k]-b[k]) for k in fields};(out/'mask_equivalence.json').write_text(json.dumps(diff,indent=2))
+if any(v>1e-8 for v in diff.values()):raise RuntimeError('Integrated fixed-mask evaluation changed service outcomes')
+# At most two workers; frozen source files from this point onward.
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+ fs=[ex.submit(run,['--mode','train','--replica',str(r),'--horizon','600'],f'train_{r}') for r in [731,732,733]]
+ for f in concurrent.futures.as_completed(fs):mark('training',f.result())
+ cases=[]
+ for seed,replica in zip([404,505,606],[731,732,733]):
+  for rate in [.8,1.]:
+   for variant in protocol['variants']:
+    name=f'eval_{variant}_r{rate}_s{seed}'
+    args=['--mode','evaluate','--variant',variant,'--seed',str(seed),'--replica',str(replica),'--rate',str(rate)]
+    cases.append(ex.submit(run,args,name))
+ for f in concurrent.futures.as_completed(cases):mark('evaluation',f.result())
+(out/'progress.json').write_text(json.dumps({'stage':'complete','completed':completed,'wall_s':time.monotonic()-started},indent=2))
+print('STUDY_COMPLETE',len(completed),flush=True)

@@ -1,0 +1,7 @@
+extends: sumo_paper.yaml
+
+# Same paper settings and SUMO inputs; no reuse of pre-correction models.
+simulation:
+  model_revision: serving_route_guard_v2
+experiments:
+  checkpoint: ../checkpoints/sumo_corrected_stg_ddqn.pt

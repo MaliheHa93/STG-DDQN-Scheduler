@@ -1,0 +1,7 @@
+extends: ../simulator/configs/smoke.yaml
+network:
+  nodes: 3
+  physical_links: 2
+  area_m: [500, 300]
+  topology_nodes_csv: topology_nodes.csv
+  topology_links_csv: topology_links.csv

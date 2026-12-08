@@ -1,0 +1,7 @@
+extends: sumo_paper_corrected.yaml
+learning:
+  device: mps
+mobility:
+  sumo_trace_pattern: ../data/sumo/colab_continuation/speed_{speed}/seed_{seed}/trace.csv
+experiments:
+  checkpoint: ../checkpoints/colab_continuation_stg_ddqn.pt

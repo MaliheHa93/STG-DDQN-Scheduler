@@ -1,0 +1,24 @@
+{
+  "status": "staged_and_bounded_checks_passed",
+  "python_syntax": true,
+  "original_scientific_episode_config_match": true,
+  "scientific_config_comparison_ignores_only": [
+    "configuration-file metadata",
+    "input/output paths",
+    "unused alternative trace map",
+    "evaluation seed lists"
+  ],
+  "frozen_simulator_source_checksums_match": true,
+  "warm_start_checksum_match": true,
+  "warm_start_online_parameters_loaded": true,
+  "initial_parameter_sha256": "58888a7f814c9cb916eab1afaec82e0b53f3d5b7175e2b3d071bff953247f2dc",
+  "no_personal_paths_in_staged_text_or_checkpoint_metadata": true,
+  "simulations_launched": false,
+  "training_trace_csv_files_bundled": 0,
+  "training_outcomes_reproduced": false,
+  "entrypoint_sha256": "d73bbc367f74eae45f3e1127ab3d2291eabe072f644336752e9fdf8fe2908c7e",
+  "notes": [
+    "Source/config/weight verification and model loading passed in the supplied environment.",
+    "The bounded check does not evaluate training trajectories or assert regenerated trace identity."
+  ]
+}

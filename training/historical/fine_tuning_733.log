@@ -1,0 +1,33 @@
+output/STG_Enhancement_Study_2026_11_23/simulator/stg_ddqn/neural.py:166: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.temporal_encoder = nn.TransformerEncoder(
+{"replica": 733, "episode": 1, "frame": 60, "updates": 12, "replay": 158, "wall_s": 4.6}
+{"replica": 733, "episode": 1, "frame": 120, "updates": 50, "replay": 462, "wall_s": 6.87}
+{"replica": 733, "episode": 1, "frame": 180, "updates": 98, "replay": 844, "wall_s": 9.49}
+{"replica": 733, "episode": 1, "frame": 240, "updates": 141, "replay": 1191, "wall_s": 11.84}
+{"replica": 733, "episode": 1, "frame": 300, "updates": 189, "replay": 1568, "wall_s": 14.7}
+{"replica": 733, "episode": 1, "frame": 360, "updates": 250, "replay": 2059, "wall_s": 18.28}
+{"replica": 733, "episode": 1, "frame": 420, "updates": 300, "replay": 2459, "wall_s": 21.16}
+{"replica": 733, "episode": 1, "frame": 480, "updates": 345, "replay": 2817, "wall_s": 23.92}
+{"replica": 733, "episode": 1, "frame": 540, "updates": 379, "replay": 3088, "wall_s": 26.07}
+{"replica": 733, "episode": 1, "frame": 600, "updates": 420, "replay": 3416, "wall_s": 28.35}
+{"replica": 733, "episode": 2, "frame": 60, "updates": 469, "replay": 3813, "wall_s": 33.81}
+{"replica": 733, "episode": 2, "frame": 120, "updates": 536, "replay": 4096, "wall_s": 37.76}
+{"replica": 733, "episode": 2, "frame": 180, "updates": 611, "replay": 4096, "wall_s": 42.2}
+{"replica": 733, "episode": 2, "frame": 240, "updates": 677, "replay": 4096, "wall_s": 45.89}
+{"replica": 733, "episode": 2, "frame": 300, "updates": 742, "replay": 4096, "wall_s": 49.39}
+{"replica": 733, "episode": 2, "frame": 360, "updates": 811, "replay": 4096, "wall_s": 53.05}
+{"replica": 733, "episode": 2, "frame": 420, "updates": 878, "replay": 4096, "wall_s": 56.85}
+{"replica": 733, "episode": 2, "frame": 480, "updates": 948, "replay": 4096, "wall_s": 60.63}
+{"replica": 733, "episode": 2, "frame": 540, "updates": 1018, "replay": 4096, "wall_s": 64.43}
+{"replica": 733, "episode": 2, "frame": 600, "updates": 1087, "replay": 4096, "wall_s": 68.13}
+{"replica": 733, "episode": 3, "frame": 60, "updates": 1137, "replay": 4096, "wall_s": 73.97}
+{"replica": 733, "episode": 3, "frame": 120, "updates": 1209, "replay": 4096, "wall_s": 77.82}
+{"replica": 733, "episode": 3, "frame": 180, "updates": 1280, "replay": 4096, "wall_s": 81.61}
+{"replica": 733, "episode": 3, "frame": 240, "updates": 1346, "replay": 4096, "wall_s": 85.2}
+{"replica": 733, "episode": 3, "frame": 300, "updates": 1417, "replay": 4096, "wall_s": 88.95}
+{"replica": 733, "episode": 3, "frame": 360, "updates": 1491, "replay": 4096, "wall_s": 92.83}
+{"replica": 733, "episode": 3, "frame": 420, "updates": 1557, "replay": 4096, "wall_s": 96.42}
+{"replica": 733, "episode": 3, "frame": 480, "updates": 1621, "replay": 4096, "wall_s": 100.04}
+{"replica": 733, "episode": 3, "frame": 540, "updates": 1686, "replay": 4096, "wall_s": 103.74}
+{"replica": 733, "episode": 3, "frame": 600, "updates": 1754, "replay": 4096, "wall_s": 107.45}
+TRAINING_COMPLETE 733 1759

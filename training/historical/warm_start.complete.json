@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "episodes": 15,
+  "config_digest": "8fa33853085c5f06",
+  "checkpoint_sha256": "5fa412ed265b1440fd993a1af5d904f8bf689ff8ba6efe92bbfc3fa114867a7b",
+  "source_sha256": {
+    "train": "bd21af45d7dbfeef43bbc7ff9c312c0372a099a558cfee9880c56e0e16c8b6db",
+    "neural": "ec237b80abf1fb725d0b6b013e7d38a6334c23778243534fab5b29415f431fdd",
+    "environment": "b73339b63bb540ef940588f2cd7de27629a58e8970097312f57dd3c13409bca3",
+    "runner": "78b7a242b103de35d57c0ca52cad0fb9c8cbf57a1a190d6bd3f6dbbf357523ec",
+    "config": "58b66ff97315329c9eda64fdcc150234b3d87cd293de09c0bce60cbe6878b288",
+    "mobility": "1beba7f31ebde27db52cdc01f1647cb5860266246c93f8b3092262aee9359072",
+    "topology": "a33151498977e837b0a3dd6c0567194ce7ffbad2745d7cc3dea2dc3a68a6730f",
+    "candidates": "958ea5e0c15593d9e2b49cc3dbd8a7ed70bf5a3156bed4c6ba957fe6add4e4c8",
+    "state": "f0954d42f05c942e4715468dfed14029b0862639cf852999280f9e223c6ed0ae",
+    "types": "3d7d54b55e19d62c80af62e656928376799d09e44b62c85e743f71253a5dc874",
+    "requests": "bd67ba50f4808bebec01e3489cf55965a28e10835c2cc985ad542a122f289a02",
+    "policies": "50b6fc03dad96a61d23b602ea83be162fb42db992cf1bc08f6cb271bf0d5dc4f",
+    "reward": "565619bb87a7a2a9582347f5ca571b74512060ee063dae194030e1fada4fe0d8"
+  },
+  "training_device": "mps",
+  "training_threads": 1,
+  "gradient_updates": 277130
+}

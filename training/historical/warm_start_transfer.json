@@ -1,0 +1,22 @@
+{
+  "status": "running_execution_check_passed",
+  "source": "Colab CUDA",
+  "target": "Apple MPS",
+  "original_checkpoint_sha256": "fd383599677dc30ae62778968655ffddf5c2b137b1f8fb349591cd707d7a629d",
+  "original_config_digest": "265fb119680d99ed",
+  "bitwise_cuda_continuation": false,
+  "resume_episode": 5,
+  "completed_episodes": 4,
+  "update_count": 61576,
+  "replay_transitions": 61831,
+  "config": "SM_SFC-Scheduler/configs/colab_continuation.yaml",
+  "checkpoint": "SM_SFC-Scheduler/checkpoints/colab_continuation_stg_ddqn.pt.resume.pt",
+  "training_trace_hashes": {
+    "10001": "20bd4601ab9b039ae47ea4d247331add4f8da5e0f77affe8ae343c31a549dcca",
+    "20001": "1aaceb9479d2f80c6593901ab001b674971a7086f3e5010a91a0f141a236f732",
+    "30001": "7cdeee780c6260dcf1005cb7c94fd31c6cc582b42e1dd7f35326371116af9e4e"
+  },
+  "command": " .venv/bin/python -u -m stg_ddqn.train --config configs/colab_continuation.yaml --device mps --resume --output results/colab_continuation_training",
+  "pid": 81854,
+  "execution_check": "Resumed episode 5; optimizer updates advanced beyond 61576 on MPS"
+}

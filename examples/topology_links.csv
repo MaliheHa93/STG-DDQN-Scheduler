@@ -1,0 +1,3 @@
+source,destination,capacity_mb_s,delay_ms,bidirectional
+0,1,120,1,true
+1,2,120,1,true

@@ -1,0 +1,81 @@
+from pathlib import Path
+import argparse,sys,json,time,hashlib
+p=argparse.ArgumentParser();p.add_argument('--mode',choices=['train','evaluate'],required=True);p.add_argument('--variant',default='adaptive');p.add_argument('--seed',type=int,default=404);p.add_argument('--rate',type=float,default=.8);p.add_argument('--replica',type=int,default=731);p.add_argument('--horizon',type=int,default=4200);a=p.parse_args()
+out=Path(__file__).resolve().parent;repo=out.parents[1]/'SM_SFC-Scheduler'
+sys.path.insert(0,str(out/'simulator'))
+import torch,numpy as np
+from stg_ddqn.config import load_config
+from stg_ddqn.environment import STGEnvironment
+from stg_ddqn.runner import run_single
+from stg_ddqn.mobility import resolve_sumo_run
+from stg_ddqn.policies import make_policy
+from stg_ddqn.neural import STGDDQNPolicy
+from stg_ddqn.enhancement_controls import install_hybrid
+from stg_ddqn.types import Transition
+from stg_ddqn.bounded_forecast import BoundedRiskAwareRetentionGuard
+from stg_ddqn.experimental_fast_tier import FastTierCandidateGenerator
+
+torch.set_num_threads(1)
+original=repo/'checkpoints/colab_continuation_stg_ddqn.pt'
+(out/'results').mkdir(exist_ok=True);(out/'checkpoints').mkdir(exist_ok=True)
+def config(rate,horizon,training=False):
+ c=load_config(repo/'configs/colab_continuation.yaml');c['learning']['device']='cpu'
+ c['traffic']['arrival_rate_req_s']=rate;c['mobility']['maximum_speed_m_s']=30
+ c['mobility']['sumo_trace_pattern']=str(repo/'data/sumo'/('paper' if training else 'colab_continuation')/'speed_{speed}/seed_{seed}/trace.csv')
+ c['mobility']['evaluation_trace_seeds']=[101,202,303,404,505,606]
+ c['simulation']['warmup_s']=600 if horizon==4200 else 0
+ c['simulation']['measurement_s']=3600 if horizon==4200 else horizon
+ c['simulation']['audit_temporary_blocking']=False
+ c['enhancement']={'adaptive_retention':a.variant not in ['fixed','integrated_fixed'],'reward_shaping':training}
+ return c
+
+class ScheduledPolicy(STGDDQNPolicy):
+ def observe(self,tr):
+  if not self.training_enabled:return {}
+  assert tr.observation.candidate_mask[tr.action_index]
+  assert tr.next_observation is None or tr.next_observation.candidate_mask.any()
+  self.replay.append(Transition(tr.observation.compact_copy(),int(tr.action_index),float(tr.reward),tr.next_observation.compact_copy() if tr.next_observation is not None else None,bool(tr.terminal)))
+  self.arriving_transitions=getattr(self,'arriving_transitions',0)+1
+  if len(self.replay)<int(self.cfg['learning']['replay_warmup']) or self.arriving_transitions%8:return {}
+  return {'loss':self._update()}
+
+started=time.monotonic()
+if a.mode=='train':
+ c=config(.4,a.horizon,True)
+ c['learning'].update(batch_size=16,replay_capacity=4096,replay_warmup=64,epsilon_start=.1,epsilon_minimum=.05)
+ model=ScheduledPolicy(c,seed=a.replica);model.load(original)
+ model.optimizer=torch.optim.Adam(model.online.parameters(),lr=float(c['learning']['learning_rate']))
+ model.epsilon=.1;model.update_count=0
+ group_initial={name:{k:v.detach().cpu().clone() for k,v in model.online.state_dict().items() if name in k} for name in ['graph','temporal','q_network']}
+ initial_hash=hashlib.sha256(b''.join(x.detach().cpu().numpy().tobytes() for x in model.online.parameters())).hexdigest()
+ for episode,(seed,rate) in enumerate([(10001,.4),(20001,.8),(30001,1.)],1):
+  c=config(rate,a.horizon,True);c['learning'].update(batch_size=16,replay_capacity=4096,replay_warmup=64,epsilon_start=.1,epsilon_minimum=.05)
+  c=resolve_sumo_run(c,seed,True);model.cfg=c
+  env=STGEnvironment(c,seed+a.replica*1000000);guard=install_hybrid(env,model)
+  def progress(e,frame,total):
+   if frame%60==0:print(json.dumps({'replica':a.replica,'episode':episode,'frame':frame,'updates':model.update_count,'replay':len(model.replay),'wall_s':round(time.monotonic()-started,2)}),flush=True)
+  row,_,_=run_single(c,'stg_ddqn',seed,training=True,policy=guard,environment=env,epoch_callback=progress)
+  model.save(out/'checkpoints'/f'adaptive_replica_{a.replica}_episode_{episode}.pt')
+  (out/'results'/f'train_{a.replica}_episode_{episode}.json').write_text(json.dumps(row,indent=2))
+ final_hash=hashlib.sha256(b''.join(x.detach().cpu().numpy().tobytes() for x in model.online.parameters())).hexdigest()
+ assert initial_hash!=final_hash and model.update_count>0
+ changed_groups={name:sum(not torch.equal(v,model.online.state_dict()[k].detach().cpu()) for k,v in values.items()) for name,values in group_initial.items()}
+ model.save(out/'checkpoints'/f'adaptive_replica_{a.replica}.pt')
+ (out/'checkpoints'/f'adaptive_replica_{a.replica}.complete.json').write_text(json.dumps({'replica':a.replica,'episodes':3,'seconds_per_episode':a.horizon,'gradient_updates':model.update_count,'changed_parameter_tensors':changed_groups,'initial_parameter_sha256':initial_hash,'final_parameter_sha256':final_hash,'training_only_trace_seeds':[10001,20001,30001],'wall_s':time.monotonic()-started},indent=2))
+ print('TRAINING_COMPLETE',a.replica,model.update_count,flush=True)
+else:
+ c=config(a.rate,a.horizon);c=resolve_sumo_run(c,a.seed)
+ algorithm=a.variant if a.variant in ['im','dlapm'] else 'stg_ddqn'
+ checkpoint=out/'checkpoints'/f'adaptive_replica_{a.replica}.pt' if a.variant=='trained' else original
+ model=make_policy(algorithm,c,seed=a.seed+10000,checkpoint=str(checkpoint),training=False)
+ env=STGEnvironment(c,a.seed)
+ if a.variant=='fixed':
+  model=BoundedRiskAwareRetentionGuard(model,env)
+  env.candidate_generator=FastTierCandidateGenerator(c,env.topology,env,algorithm,model._predicted_delay)
+ elif algorithm=='stg_ddqn':model=install_hybrid(env,model)
+ else:env.candidate_generator=FastTierCandidateGenerator(c,env.topology,env,algorithm,None)
+ row,_,_=run_single(c,algorithm,a.seed,policy=model,environment=env)
+ row.update(variant=a.variant,replica=a.replica,wall_s=time.monotonic()-started)
+ name=f'{a.variant}_r{a.rate:g}_s{a.seed}_t{a.horizon}'
+ (out/'results'/f'{name}.json').write_text(json.dumps(row,indent=2))
+ print(json.dumps({'completed':name,'A':row['acceptance_ratio_pct'],'C':row['continuity_satisfaction_ratio_pct'],'M':row['migration_mb_per_admitted_sfc'],'wall_s':row['wall_s']}),flush=True)

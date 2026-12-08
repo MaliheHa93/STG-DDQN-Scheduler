@@ -1,0 +1,19 @@
+{
+  "replica": 732,
+  "episodes": 3,
+  "seconds_per_episode": 600,
+  "gradient_updates": 1793,
+  "changed_parameter_tensors": {
+    "graph": 28,
+    "temporal": 36,
+    "q_network": 12
+  },
+  "initial_parameter_sha256": "58888a7f814c9cb916eab1afaec82e0b53f3d5b7175e2b3d071bff953247f2dc",
+  "final_parameter_sha256": "6e6dec186e3c871e16fd67b5dcfbb39ae8f0d563e9f2486a5047f135615e5d0d",
+  "training_only_trace_seeds": [
+    10001,
+    20001,
+    30001
+  ],
+  "wall_s": 124.86916962498799
+}

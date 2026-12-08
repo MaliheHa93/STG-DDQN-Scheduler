@@ -1,0 +1,14 @@
+extends: colab_continuation.yaml
+# Fresh-seed verification of the frozen published policy, without retuning.
+simulation:
+  seeds: [1111, 1212, 1313]
+mobility:
+  sumo_trace_pattern: ../data/sumo/reviewer_verification/speed_{speed}/seed_{seed}/trace.csv
+  evaluation_trace_seeds: [1111, 1212, 1313]
+learning:
+  device: cpu
+experiments:
+  traffic_arrival_rates: [0.8]
+  traffic_fixed_maximum_speed_m_s: 30
+  mobility_speeds_m_s: [20]
+  mobility_fixed_arrival_rate_req_s: 0.4

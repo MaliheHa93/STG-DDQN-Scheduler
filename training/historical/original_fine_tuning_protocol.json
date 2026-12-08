@@ -1,0 +1,93 @@
+{
+  "status": "preregistered_before_main_runs",
+  "training": "warm-start end-to-end fine-tuning, not independent training from scratch",
+  "training_replicas": [
+    731,
+    732,
+    733
+  ],
+  "training_trace_seeds": [
+    10001,
+    20001,
+    30001
+  ],
+  "training_rates": [
+    0.4,
+    0.8,
+    1.0
+  ],
+  "training_seconds_per_episode": 600,
+  "batch_size": 16,
+  "replay_capacity": 4096,
+  "gradient_schedule": "one minibatch update per eight delivered transitions after 64 replay items",
+  "epsilon_start": 0.1,
+  "training_device": "cpu",
+  "training_only_sumo_pool": "paper",
+  "test_sumo_pool": "colab_continuation",
+  "test_seeds": [
+    404,
+    505,
+    606
+  ],
+  "test_rates": [
+    0.8,
+    1.0
+  ],
+  "test_horizon_s": 4200,
+  "warmup_s": 600,
+  "measurement_s": 3600,
+  "variants": [
+    "fixed",
+    "adaptive",
+    "trained",
+    "im",
+    "dlapm"
+  ],
+  "adaptive_formula": "0.95 - 0.15 * max(mean_cpu_utilization, mean_bandwidth_utilization), clipped inputs to [0,1]",
+  "reward_shaping": "original reward minus latency-weighted positive delay-ratio excess above retention threshold; route-only penalty mean-hop/SLO; nonretention residence deficit penalty. Terminal failures remain -1. Guard eligibility still uses original reward.",
+  "primary_metric": "resolved satisfied / generated",
+  "secondary_metrics": [
+    "acceptance",
+    "conditional continuity",
+    "migration MB/admitted",
+    "cancellations",
+    "P95 service delay",
+    "P95 controller runtime"
+  ],
+  "selection": "no configuration or checkpoint selection using test results; use final episode in each replica",
+  "source_sha256": {
+    "simulator/stg_ddqn/runner.py": "78b7a242b103de35d57c0ca52cad0fb9c8cbf57a1a190d6bd3f6dbbf357523ec",
+    "simulator/stg_ddqn/neural.py": "ec237b80abf1fb725d0b6b013e7d38a6334c23778243534fab5b29415f431fdd",
+    "simulator/stg_ddqn/config.py": "58b66ff97315329c9eda64fdcc150234b3d87cd293de09c0bce60cbe6878b288",
+    "simulator/stg_ddqn/full_study.py": "c8a8b14026d4f664d55037ecf5f29256658738bb42c80839b5afed9f12e08a7d",
+    "simulator/stg_ddqn/merge_results.py": "3853a443ce3d1565f558a49723971a5b62a448e351015df0e39ca5cbc742f2fb",
+    "simulator/stg_ddqn/mobility.py": "1beba7f31ebde27db52cdc01f1647cb5860266246c93f8b3092262aee9359072",
+    "simulator/stg_ddqn/reviewer_controls.py": "d4153d2605e39a4ade048df40730394b20211c8e03c3d29a681b97f8358c95db",
+    "simulator/stg_ddqn/__init__.py": "5a1cec452d4d86d5add4f227b10bc39753a8fc01efeb1c6265b61a3ed9fab0b7",
+    "simulator/stg_ddqn/types.py": "5cd67c1d4358396eb6d54ea662a77f347ae7be078ae14a0c5b2d22080e76c22e",
+    "simulator/stg_ddqn/experimental_fast_tier.py": "d8a48cd98190ce6d4bbb4e2694fde3558092230a500413fcc4565aee9f636d53",
+    "simulator/stg_ddqn/bounded_forecast.py": "0be57ec7c6b083ab5da49cb47669ad716551b3f26f3f1bb58da90e02ba775e61",
+    "simulator/stg_ddqn/selftest.py": "fa387457b2c469e4f9726ce97a71221d3c2fcb887ee98b5a6f29e7bc3b05a2d0",
+    "simulator/stg_ddqn/validate_results.py": "d4157dd38e7f50fad1e03d0d6522d5cbee98eb7a8c1e300d2ce6b90450b914af",
+    "simulator/stg_ddqn/enhancement_controls.py": "a1703839cb9ce147806d0672970a82aa36a04b07aa22d5b42c4d9339918832ce",
+    "simulator/stg_ddqn/experiments.py": "f40d14804371d0f073689f84bae25bca1d9319baaee66cace398f43aa6920c47",
+    "simulator/stg_ddqn/plot_revision_diagnostics.py": "3e30268e0b8c79bee049e96d607bbc31816388cd8227f96877f4010c65a3274c",
+    "simulator/stg_ddqn/request_store.py": "23748a6bfa70bb5b644a0214af415ebf9ce72de90de6aa70379bd532e9e400a4",
+    "simulator/stg_ddqn/stats.py": "678a9a9062450b46232997905c5c2026f426b48ad501404da042e2ba9dde8dec",
+    "simulator/stg_ddqn/train.py": "bd21af45d7dbfeef43bbc7ff9c312c0372a099a558cfee9880c56e0e16c8b6db",
+    "simulator/stg_ddqn/topology.py": "a33151498977e837b0a3dd6c0567194ce7ffbad2745d7cc3dea2dc3a68a6730f",
+    "simulator/stg_ddqn/sumo_scenario.py": "94de30d90cffdfd6a2e99b4c7c162035f0afe455d8c567c75ba6d7a392452a3a",
+    "simulator/stg_ddqn/environment.py": "7fe67f4ddb86cff990b7bc5aed7a1df3ae444cb36d93ac8600ad660a6b674883",
+    "simulator/stg_ddqn/evaluate.py": "fac3db01e3d9b52cc9193c39d59e05ee39d6a6d517deba30242f70488966bfc6",
+    "simulator/stg_ddqn/revision_study.py": "e7a929fb9ceccfb675d0c519edd0204eeed59e566d2de26a8da98c8c757d79e9",
+    "simulator/stg_ddqn/candidates.py": "958ea5e0c15593d9e2b49cc3dbd8a7ed70bf5a3156bed4c6ba957fe6add4e4c8",
+    "simulator/stg_ddqn/requests.py": "bd67ba50f4808bebec01e3489cf55965a28e10835c2cc985ad542a122f289a02",
+    "simulator/stg_ddqn/experimental_guard.py": "e6c3565a45f2b0429b59294aaa9e0a9658325a34c996ad3af9d6c48743e2d387",
+    "simulator/stg_ddqn/plot_results.py": "5fe72aba9bd6fd56d683e2a459813c58052d69bd09bfe77e0c1c09fc90ddad91",
+    "simulator/stg_ddqn/reward.py": "565619bb87a7a2a9582347f5ca571b74512060ee063dae194030e1fada4fe0d8",
+    "simulator/stg_ddqn/policies.py": "50b6fc03dad96a61d23b602ea83be162fb42db992cf1bc08f6cb271bf0d5dc4f",
+    "simulator/stg_ddqn/experimental_guard_cached.py": "f64d6e507b8fb0e0fddcfdc03398b3caab72aa52c18be5c9f99e3f3cbc14e2c1",
+    "simulator/stg_ddqn/full_audit.py": "ee26d0d3d011f1ea377fe5d2dd13e615ee7934b75dc8d6f6d3d12677e3e70c4e",
+    "simulator/stg_ddqn/state.py": "f0954d42f05c942e4715468dfed14029b0862639cf852999280f9e223c6ed0ae"
+  }
+}

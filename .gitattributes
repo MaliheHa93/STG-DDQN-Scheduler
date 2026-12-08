@@ -1,0 +1,3 @@
+/simulator/stg_ddqn/*.py text eol=lf
+/study/base_config.json text eol=lf
+*.pt -text

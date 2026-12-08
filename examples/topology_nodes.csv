@@ -1,0 +1,4 @@
+node_id,x_m,y_m,cpu_capacity,processing_rate_mi_ms,coverage_radius_m
+0,0,0,80,40,350
+1,250,0,80,40,350
+2,500,0,80,40,350

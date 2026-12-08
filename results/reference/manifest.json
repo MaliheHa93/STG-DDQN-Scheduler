@@ -1,0 +1,94 @@
+{
+  "quality_status": "completed_20_seed_traffic_and_mobility",
+  "runtime_status": "validated_descriptive_draft_17_matched_seeds",
+  "full_study_complete": false,
+  "quality_environment_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010,
+    1111,
+    1212,
+    1313,
+    1414,
+    1515,
+    1616,
+    1717,
+    1818,
+    1919,
+    2020
+  ],
+  "frozen_model_replicas": [
+    731,
+    732,
+    733
+  ],
+  "replica_seed_counts": {
+    "731": 7,
+    "732": 7,
+    "733": 6
+  },
+  "quality_seed_rows": 600,
+  "quality_figure_points": 198,
+  "quality_matched_method_groups": 200,
+  "runtime_matched_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    707,
+    808,
+    909,
+    1010,
+    1212,
+    1313,
+    1414,
+    1515,
+    1616,
+    1717,
+    1818,
+    2020
+  ],
+  "runtime_seed_rows": 153,
+  "runtime_n_per_point": 17,
+  "runtime_canonical_completed_runs": 177,
+  "runtime_planned_runs": 180,
+  "runtime_excluded_seeds": [
+    606,
+    1111,
+    1919
+  ],
+  "runtime_missing_cases": [
+    "n48_r0.4_v30_s606_dlapm",
+    "n48_r0.4_v30_s1111_dlapm",
+    "n48_r0.4_v30_s1919_stg_ddqn"
+  ],
+  "frozen_protocol_sha256": "d24f1b17745646f08e0bd7a4fc86749bc79fdf07f71cf8f3859173f782286ef3",
+  "quality_result_origins": {
+    "byte_preserved_origin10": 288,
+    "fresh_evaluation20": 312
+  },
+  "statistical_scope": "Pointwise 95% Student-t intervals conditional on the supplied environment-seed cohort; no p-values or final endpoint-family analysis.",
+  "runtime_timing_scope": "Mean of per-run P95 candidate-preparation and policy-selection durations. Automatic handoff-route repair and selected-action application are outside the timer.",
+  "runtime_limitations": "Three 48-node cases stopped during route repair. The same three seeds are excluded from all method/node groups; missingness may depend on workload difficulty. This is a descriptive completed-case draft, not the full 20-seed runtime result.",
+  "sanitization": "Removed absolute host paths and embedded machine-specific provenance JSON. Retained metrics, counts, seed/model identifiers, checkpoint/trace/protocol/result hashes. schema_version=3 is a data-format version, not the seed count.",
+  "original_artifact_sha256": {
+    "Quality_Curve_Results.csv": "4530450ce9031aa40206369af7b431ba533c09440f7f94515e2ca88160fd205d",
+    "Figure_Means_and_Intervals.csv": "bf60c937e3a33d66eddf0d6f5c9c93b5db5304a2f951df326f3835a8db6df27a",
+    "Matched_Runtime_Results.csv": "d94cb91226a0283d5e059e2189ab4e41975224fcd4741696ffc0a543e75a55d3",
+    "Matched_Runtime_Means.csv": "e3f7e9bfa609ba9de858cf637147e8301266c7f8fd9336907578e06bea5bea1d"
+  },
+  "reference_file_sha256": {
+    "quality_figure_means.csv": "bf60c937e3a33d66eddf0d6f5c9c93b5db5304a2f951df326f3835a8db6df27a",
+    "quality_seed_results.csv": "d63244f127009d50b4d5dfee0b01fe42a621074d93ffbb7c993366773fab91fd",
+    "runtime_seed_results.csv": "d94cb91226a0283d5e059e2189ab4e41975224fcd4741696ffc0a543e75a55d3",
+    "runtime_group_means.csv": "e3f7e9bfa609ba9de858cf637147e8301266c7f8fd9336907578e06bea5bea1d"
+  }
+}
