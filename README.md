@@ -17,7 +17,7 @@ The original study used Eclipse SUMO 1.28.0. The Python package versions from th
 
 ## Evaluate a matched group
 
-Generate the trace for seed 1111 at a maximum speed of 30 m/s and run all three methods on it.
+Generate the trace at a maximum speed of 30 m/s and run all three methods on it.
 
 ```bash
 python study/generate_traces.py --seeds 1111 --speeds 30
